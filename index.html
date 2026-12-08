@@ -55,9 +55,17 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
   background:var(--surface);border-bottom:1px solid var(--line)}
 .top h1{min-width:0;font:800 clamp(1rem,2.6vw,1.2rem)/1 var(--font-display);letter-spacing:-.015em}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
-.brand .logo{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#0b1620;color:var(--accent);
-  font-size:1.15rem;transition:transform .3s var(--ease)}
-.brand:hover .logo{transform:rotate(-5deg) scale(1.06)}
+.brand .logo{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(145deg,#fff 10%,#dff0fc);border:1px solid #c4def3;transition:transform .3s var(--ease);
+  animation:logo-in .7s var(--ease) backwards,logo-halo 4s ease-out .7s infinite}
+.brand:hover .logo{transform:translateY(-2px) scale(1.08)}
+.logo svg{width:76%;height:76%;overflow:visible}
+.logo .cap{transform-origin:12px 11px;animation:cap-hop 4s ease-in-out .7s infinite}
+.logo .tassel{transform-origin:19.5px 10.8px;animation:tassel-swing 4s ease-in-out .7s infinite}
+@keyframes logo-in{from{opacity:0;transform:scale(.4) rotate(-25deg)}60%{opacity:1;transform:scale(1.12) rotate(4deg)}}
+@keyframes logo-halo{0%,60%{box-shadow:0 0 0 0 rgba(14,165,233,0)}68%{box-shadow:0 0 0 1px rgba(14,165,233,.4)}100%{box-shadow:0 0 0 9px rgba(14,165,233,0)}}
+@keyframes cap-hop{0%,56%,92%,100%{transform:none}68%{transform:translateY(-2.5px) rotate(-8deg)}80%{transform:translateY(.4px) rotate(2deg)}}
+@keyframes tassel-swing{0%,56%,100%{transform:none}68%{transform:rotate(24deg)}78%{transform:rotate(-18deg)}87%{transform:rotate(9deg)}94%{transform:rotate(-4deg)}}
 .office{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--bg);
   border:1px solid var(--line);color:var(--muted);font-weight:600;font-size:.78rem;line-height:1.2;text-align:right}
 .top .prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;transition:width .7s var(--ease);
@@ -153,7 +161,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 @media (max-width:640px){
   :root{--bar-h:56px}
   .top h1{font-size:1rem}.brand{gap:10px}
-  .brand .logo{width:34px;height:34px;font-size:1.05rem}
+  .brand .logo{width:36px;height:36px}
   .office{max-width:50%;padding:6px 12px;font-size:.7rem}.office i{display:none}
   .bar{min-height:52px;padding-top:6px;padding-bottom:6px}
   .bar h2{font-size:.95rem}.bar>.ic{display:none}
@@ -168,7 +176,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 <body>
 <header class="top">
   <h1><button class="brand" type="button" data-home title="Volver al inicio">
-    <span class="logo"><i class="bi bi-mortarboard-fill"></i></span><span>Capacitación</span></button></h1>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="cap">
+      <path fill="#38bdf8" d="M6.5 11v4.8c0 1.500 2.5 2.900 5.500 2.900s5.500-1.400 5.500-2.900V11L12 14z"/>
+      <path fill="#0369a1" stroke="#0369a1" stroke-linejoin="round" d="M12 4.8 22 9.600 12 14.400 2 9.600z"/>
+      <path fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M12 9.500 19.500 10.800"/>
+      <g class="tassel"><path stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round" d="M19.500 10.800v4.800"/>
+        <rect fill="#f59e0b" x="18.300" y="15.200" width="2.400" height="3.300" rx="1.100"/></g>
+    </g></svg></span><span>Capacitación</span></button></h1>
   <p class="office"><i class="bi bi-bank2"></i>Defensoría Civil y Comercial 6</p>
   <div class="prog" id="prog" role="progressbar" aria-label="Progreso total" aria-valuemin="0" aria-valuemax="100"></div>
 </header>
